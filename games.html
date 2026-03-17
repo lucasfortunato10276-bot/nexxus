@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXXUS | Game Zone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="games.css">
+</head>
+<body style="background-color: #0a0a0a;">
+
+    <header class="tech-header">
+        <div class="nav-container">
+            <a href="index.html" class="logo-tech">NEXXUS<span>GAMES</span></a>
+            <div class="search-box">
+                <input type="text" id="input-busca-games" placeholder="Buscar jogos, consoles ou acessórios...">
+            </div>
+            <div class="cart-icon">🛒 Carrinho</div>
+        </div>
+    </header>
+
+    <div class="tech-banner" style="background: linear-gradient(to bottom, #1a0033, #0a0a0a);">
+        <h1>GAME ZONE</h1>
+        <p>Consoles, periféricos e os melhores títulos do universo gamer.</p>
+    </div>
+
+    <main class="container-full">
+        <div id="games-master-grid" class="flex-grid"></div>
+
+        <div class="load-more-section">
+            <button id="btn-carregar-games" onclick="carregarMaisGames()">MOSTRAR MAIS GAMES</button>
+            <p id="status-contagem-games"></p>
+        </div>
+    </main>
+
+   <div id="modal-produto" class="modal-overlay">
+    <div class="modal-content">
+        <span class="close-btn" onclick="fecharModal()">&times;</span>
+        <div id="modal-corpo" style="display: flex; width: 100%; height: 100%;">
+            </div>
+    </div>
+</div>
+
+    <script src="games.js"></script>
+</body>
+</html>

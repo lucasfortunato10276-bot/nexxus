@@ -1,0 +1,321 @@
+/* --- CONFIGURAÇÕES GERAIS --- */
+:root {
+    --primary: #7000FF;      /* Roxo Nexxus */
+    --accent: #9D50BB;       /* Roxo suave */
+    --dark-bg: #0A0A0B;      /* Preto profundo */
+    --light-bg: #F4F4F9;     /* Branco acinzentado */
+    --white: #FFFFFF;
+    --text-main: #1A1A1A;
+    --text-muted: #666666;
+    --transition: 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Inter', sans-serif; 
+}
+
+body { 
+    background-color: var(--light-bg); 
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* --- CABEÇALHO & ANÚNCIO --- */
+.top-announcement { 
+    background: var(--primary); 
+    color: var(--white); 
+    text-align: center; 
+    padding: 12px; 
+    font-size: 13px; 
+    font-weight: 700; 
+    letter-spacing: 1px;
+}
+
+header { 
+    background: var(--white); 
+    border-bottom: 1px solid rgba(0,0,0,0.05); 
+    position: sticky; 
+    top: 0; 
+    z-index: 1000;
+}
+
+.nav-main { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 20px 6%; 
+}
+
+.logo { 
+    font-size: 28px; 
+    font-weight: 800; 
+    text-decoration: none; 
+    color: var(--primary); 
+    letter-spacing: -1px;
+}
+
+.search-container input { 
+    padding: 12px 25px; 
+    width: 450px; 
+    border-radius: 30px; 
+    border: 2px solid #EEE; 
+    background: #F9F9F9;
+    outline: none; 
+    transition: var(--transition);
+}
+
+.search-container input:focus { 
+    border-color: var(--primary); 
+    background: var(--white);
+    box-shadow: 0 0 15px rgba(112, 0, 255, 0.1);
+}
+
+.nav-links-bar { 
+    background: var(--white); 
+    padding: 15px 0; 
+    overflow-x: auto;
+}
+
+.nav-links-container { 
+    display: flex; 
+    justify-content: center; 
+    gap: 35px; 
+}
+
+.nav-links-container a { 
+    text-decoration: none; 
+    color: var(--text-muted); 
+    font-size: 14px; 
+    font-weight: 600; 
+    transition: var(--transition);
+}
+
+.nav-links-container a:hover { color: var(--primary); }
+
+/* --- SEÇÕES DINÂMICAS --- */
+.section-container { 
+    padding: 80px 0 40px 6%; /* Bem espaçado */
+    transition: var(--transition);
+}
+
+/* Efeito de Fundo Preto em seções alternadas (Tecnologia/Games) */
+.section-container:nth-child(even) {
+    background: var(--dark-bg);
+}
+
+.section-container:nth-child(even) .section-title {
+    color: var(--white);
+}
+
+.section-container:nth-child(even) .product-box {
+    background: #151518;
+    border-color: #222;
+}
+
+.section-container:nth-child(even) .product-info h4 {
+    color: #EEE;
+}
+
+.section-title { 
+    font-size: 32px; 
+    font-weight: 800; 
+    margin-bottom: 40px; 
+    letter-spacing: -1px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.section-title::before {
+    content: '';
+    width: 8px;
+    height: 35px;
+    background: var(--primary);
+    border-radius: 4px;
+}
+
+/* --- SISTEMA DE SCROLL LATERAL --- */
+.scroll-wrapper {
+    display: flex;
+    overflow-x: auto;
+    gap: 25px;
+    padding-bottom: 40px;
+    padding-right: 6%;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.scroll-wrapper::-webkit-scrollbar { display: none; }
+
+/* --- CARD DO PRODUTO (BOX) --- */
+.product-box {
+    flex: 0 0 280px; /* Largura robusta */
+    background: var(--white);
+    border-radius: 24px;
+    padding: 20px;
+    border: 1px solid rgba(0,0,0,0.03);
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+}
+
+.product-box:hover { 
+    transform: translateY(-12px); 
+    box-shadow: 0 25px 50px rgba(0,0,0,0.1); 
+}
+
+.img-container {
+    width: 100%;
+    height: 220px;
+    background: #FFF;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.img-container img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    transition: var(--transition);
+}
+
+.product-box:hover .img-container img { transform: scale(1.1); }
+
+.product-info h4 { 
+    font-size: 16px; 
+    font-weight: 700;
+    color: var(--text-main); 
+    margin-bottom: 10px; 
+    height: 45px; 
+    overflow: hidden; 
+}
+
+.product-price { 
+    font-size: 22px; 
+    font-weight: 800; 
+    color: var(--primary); 
+}
+
+.brand-name { 
+    font-size: 11px; 
+    font-weight: 700;
+    color: var(--accent); 
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+/* --- MODAL --- */
+.modal-overlay { 
+    display: none; 
+    position: fixed; 
+    top: 0; left: 0; 
+    width: 100%; height: 100%; 
+    background: rgba(0,0,0,0.9); 
+    backdrop-filter: blur(10px);
+    z-index: 9999; 
+    align-items: center; justify-content: center; 
+}
+
+.modal-content { 
+    background: var(--white); 
+    padding: 50px; 
+    border-radius: 35px; 
+    width: 95%; max-width: 500px; 
+    position: relative; 
+    text-align: center;
+    animation: modalSlide 0.4s ease-out;
+}
+
+@keyframes modalSlide {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.close-btn { position: absolute; top: 25px; right: 30px; font-size: 35px; cursor: pointer; color: #BBB; }
+
+/* --- RODAPÉ --- */
+footer { 
+    background: var(--dark-bg); 
+    color: var(--white);
+    padding: 100px 6% 40px; 
+    margin-top: 100px; 
+}
+
+.footer-grid { 
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 50px;
+    margin-bottom: 60px;
+}
+
+.footer-col h4 { margin-bottom: 25px; font-size: 18px; color: var(--primary); }
+.footer-col ul { list-style: none; }
+.footer-col a { 
+    text-decoration: none; 
+    color: #999; 
+    font-size: 15px; 
+    line-height: 2.5; 
+    transition: 0.3s;
+}
+.footer-col a:hover { color: var(--white); padding-left: 5px; }
+
+.footer-bottom { 
+    border-top: 1px solid #222; 
+    padding-top: 40px; 
+    text-align: center; 
+    font-size: 13px; 
+    color: #666; 
+}
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 768px) {
+    .search-container { display: none; }
+    .nav-main { padding: 15px 5%; }
+    .section-title { font-size: 24px; }
+    .product-box { flex: 0 0 220px; }
+    .modal-content { padding: 30px; }
+}
+/* --- ESTILO DO BOTÃO VER MAIS --- */
+.load-more-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centraliza o botão */
+    justify-content: center;
+    padding: 60px 0;
+    clear: both; /* Garante que ele fique abaixo de todos os produtos */
+}
+
+#btn-carregar {
+    background-color: #7000FF; /* Roxo Nexxus */
+    color: white;
+    padding: 18px 45px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#btn-carregar:hover {
+    background-color: #5500CC;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(112, 0, 255, 0.3);
+}
+
+#status-contagem {
+    color: #666;
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: 500;
+}

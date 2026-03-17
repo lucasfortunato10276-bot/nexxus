@@ -1,0 +1,239 @@
+/* --- 1. RESET E FONTES --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Trava para quando o modal abrir */
+body.no-scroll {
+    overflow: hidden !important;
+    height: 100vh !important;
+}
+
+body {
+    background-color: #0a0a0a;
+    color: #fff;
+    line-height: 1.6;
+}
+
+/* --- 2. HEADER --- */
+.tech-header {
+    background: #000;
+    padding: 15px 5%;
+    border-bottom: 2px solid #7000FF;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.logo-tech {
+    color: #fff;
+    text-decoration: none;
+    font-size: 26px;
+    font-weight: 900;
+}
+
+.logo-tech span { color: #7000FF; }
+
+.search-box input {
+    width: 350px;
+    background: #151515;
+    border: 1px solid #333;
+    padding: 10px 15px;
+    border-radius: 8px;
+    color: #fff;
+    outline: none;
+}
+
+/* --- 3. GRID DE PRODUTOS --- */
+.flex-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 40px 5%;
+    justify-content: center;
+}
+
+.product-box {
+    flex: 0 1 calc(20% - 20px);
+    min-width: 220px;
+    background: #151515;
+    border: 1px solid #222;
+    border-radius: 12px;
+    padding: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.product-box:hover { border-color: #7000FF; transform: translateY(-5px); }
+
+.img-container {
+    width: 100%;
+    height: 180px;
+    background: #fff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.img-container img { max-width: 85%; max-height: 85%; object-fit: contain; }
+
+.product-price { color: #7000FF; font-size: 22px; font-weight: 900; }
+
+/* --- 4. MODAL CONSERTADO (SCROLL INDEPENDENTE) --- */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+}
+
+.modal-content {
+    background: #fff;
+    width: 90%;
+    max-width: 1100px;
+    height: 85vh; /* Altura fixa para não vazar da tela */
+    border-radius: 25px;
+    display: flex; /* Divide em colunas */
+    position: relative;
+    overflow: hidden; /* Trava a caixa principal */
+    color: #000;
+}
+
+/* Lado Esquerdo: Imagem Fixa */
+.modal-gallery {
+    width: 50%;
+    background: #f9f9f9;
+    display: flex;
+    flex-direction: column;
+    padding: 40px;
+    border-right: 1px solid #eee;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-gallery h3 {
+    position: absolute;
+    top: 30px;
+    font-size: 12px;
+    color: #bbb;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.main-img-modal {
+    max-width: 90%;
+    max-height: 70%;
+    object-fit: contain;
+}
+
+/* Lado Direito: Texto com Scroll */
+.modal-details {
+    width: 50%;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto; /* AQUI ESTÁ O SCROLL CORRETO */
+    background: #fff;
+}
+
+.modal-details h2 { font-size: 32px; font-weight: 900; margin-bottom: 20px; line-height: 1.1; }
+
+.info-section { margin-bottom: 30px; }
+.info-section h4 { color: #7000FF; text-transform: uppercase; font-size: 11px; margin-bottom: 8px; letter-spacing: 1px; }
+.info-section p { color: #444; font-size: 15px; line-height: 1.7; }
+
+/* Área de Checkout no fundo do scroll */
+.checkout-area {
+    margin-top: auto; 
+    padding-top: 30px;
+    border-top: 2px solid #f4f4f4;
+}
+
+.modal-price { font-size: 40px; font-weight: 900; color: #000; display: block; }
+
+.btn-comprar-modal {
+    width: 100%;
+    background: #7000FF;
+    color: #fff;
+    padding: 20px;
+    border: none;
+    border-radius: 15px;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.btn-comprar-modal:hover { background: #000; }
+
+/* Botão Fechar */
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 40px;
+    color: #ccc;
+    cursor: pointer;
+    z-index: 100;
+    transition: 0.2s;
+}
+.close-btn:hover { color: #000; }
+
+/* Responsividade Celular */
+@media (max-width: 900px) {
+    .modal-content { flex-direction: column; height: 90vh; overflow-y: auto; }
+    .modal-gallery, .modal-details { width: 100%; height: auto; border: none; }
+    .product-box { flex: 0 1 calc(50% - 20px); }
+}
+/* Remove sublinhado e estilos padrão do link no modal */
+.btn-comprar-link {
+    text-decoration: none;
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.btn-comprar-modal {
+    width: 100%;
+    background: #7000FF;
+    color: #fff;
+    padding: 20px;
+    border: none;
+    border-radius: 15px;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-comprar-modal:hover {
+    background: #000;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(112, 0, 255, 0.4);
+}
